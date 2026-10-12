@@ -5,8 +5,8 @@ for: you pair by scanning a one-time QR code that the node shows.
 
 ## Before you pair
 
-- Install **Vonode** from the App Store (free download; iPhone and iPad, iOS and iPadOS 17 or
-  later).
+- Install **Vonode** 1.4.0 or later from the App Store (coming soon; free download; iPhone and
+  iPad, iOS and iPadOS 17 or later).
 - The phone must reach the node on one TCP port, 2222 by default:
   - **At home:** allow the port on the host firewall: `sudo ufw allow 2222/tcp`.
   - **Away from home:** forward the port on your router to the node, and use your public IP or a

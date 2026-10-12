@@ -45,8 +45,8 @@ mini PC, a used thin client or a NUC works well. See [Supported hardware](Suppor
 
 ### Does it run on a Raspberry Pi or another ARM board?
 
-Not in this release. arm64 hosts and multi-architecture Docker images are planned for node
-software 1.3.1.
+Not yet. arm64 hosts and multi-architecture Docker images are planned for a later release of the
+node software.
 
 ### Which cellular module should I buy?
 
@@ -76,8 +76,8 @@ a VPN such as WireGuard or Tailscale. Behind carrier-grade NAT, use the VPN rout
 
 ### Can I use Docker?
 
-Not yet. The commercial Docker image (`vonode/vonode`) is not published; use the
-[systemd package](Install-with-systemd) for this release.
+From the first public release, v1.4.0: the image `vonode/vonode` will be published on Docker Hub
+with it, and Docker Compose is a supported install method next to the [systemd package](Install-with-systemd).
 
 ### How do I update the node?
 

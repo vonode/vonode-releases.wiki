@@ -7,9 +7,9 @@ DJI Cellular module setup steps, is on the **[hardware page](https://vonode.cc/h
 
 | | amd64 (64-bit x86) | arm64 (64-bit ARM) |
 |---|---|---|
-| Status | Supported | Planned (1.3.1) |
+| Status | Supported | Planned |
 | Operating system | Debian 12, Ubuntu 22.04 or later, or Fedora, with systemd | To be confirmed |
-| Install path | systemd package (recommended); Docker Compose coming soon | Docker Compose with a multi-architecture image (planned) |
+| Install path | systemd package (recommended) or Docker Compose, from v1.4.0 | Docker Compose with a multi-architecture image (planned) |
 | Verified platform | Ubuntu 22.04, amd64 | Not tested yet |
 
 Also needed: root access, the full `iproute2` package, the `option` and `qmi_wwan` kernel drivers,
@@ -54,6 +54,6 @@ Attach both antennas (main and diversity), and use a powered USB hub for more th
 - Modules not based on a Qualcomm chipset; modules from other vendors have not been tested.
 - OpenWrt routers, Docker Desktop on macOS or Windows, and virtual machines without USB
   pass-through.
-- ARM hosts in this release (planned for 1.3.1).
+- ARM hosts, for now (planned for a later release).
 
 Is your module not listed? Email [support@vonode.cc](mailto:support@vonode.cc).

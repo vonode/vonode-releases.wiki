@@ -14,4 +14,4 @@
 - [FAQ](FAQ)
 
 ---
-[vonode.cc](https://vonode.cc) · [Releases](https://github.com/vonode/vonode-releases/releases/latest) · [support@vonode.cc](mailto:support@vonode.cc)
+[vonode.cc](https://vonode.cc) · [Releases](https://github.com/vonode/vonode-releases/releases) · [support@vonode.cc](mailto:support@vonode.cc)

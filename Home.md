@@ -3,7 +3,8 @@
 # Vonode node wiki
 
 > [!NOTE]
-> **The first public release has not been published yet.** When it is, it will appear on the
+> **The first public release, v1.4.0, has not been published yet.** It will come together with the
+> Vonode app 1.4.0 on the App Store and appear on the
 > [Releases](https://github.com/vonode/vonode-releases/releases) page; until then the download commands in this wiki will not work.
 
 Vonode turns a Linux computer with cellular modules into a private node. The Vonode app for
@@ -11,7 +12,7 @@ iPhone and iPad reads and sends SMS, makes and answers calls, switches eSIM prof
 Wi-Fi calling, all through hardware you run yourself.
 
 This wiki covers installing and running the **node software**. Release files are on the
-[latest release](https://github.com/vonode/vonode-releases/releases/latest) page; the illustrated
+[Releases](https://github.com/vonode/vonode-releases/releases) page; the illustrated
 guide is at [vonode.cc/install](https://vonode.cc/install/).
 
 ## Pages

@@ -1,9 +1,9 @@
 # Install with Docker Compose
 
 > [!IMPORTANT]
-> **Coming soon. The commercial Docker image is not published yet**, so this path is not
-> available for this release. Use the [systemd package](Install-with-systemd), which is the
-> supported install path. This page shows how the Docker setup will work.
+> **Coming soon.** The image `vonode/vonode` will be published on Docker Hub with the first public
+> release, v1.4.0; Docker Compose is then a supported install method next to the
+> [systemd package](Install-with-systemd). This page shows how the Docker setup works.
 
 The Docker setup runs the same node as two containers from one image, `vonode/vonode`:
 
@@ -30,7 +30,8 @@ Docker Desktop on macOS or Windows is not supported.
 ## 2. Download and verify the package
 
 > [!NOTE]
-> **The first public release has not been published yet.** When it is, it will appear on the
+> **The first public release, v1.4.0, has not been published yet.** It will come together with the
+> Vonode app 1.4.0 on the App Store and appear on the
 > [Releases](https://github.com/vonode/vonode-releases/releases) page; until then the download commands below will not work.
 
 ```sh

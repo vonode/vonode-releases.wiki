@@ -1,11 +1,12 @@
 # Upgrading
 
 > [!NOTE]
-> **The first public release has not been published yet.** When it is, it will appear on the
+> **The first public release, v1.4.0, has not been published yet.** It will come together with the
+> Vonode app 1.4.0 on the App Store and appear on the
 > [Releases](https://github.com/vonode/vonode-releases/releases) page; until then the download commands below will not work.
 
 New versions are published on the
-[releases page](https://github.com/vonode/vonode-releases/releases/latest). Read the release notes
+[Releases](https://github.com/vonode/vonode-releases/releases) page. Read the release notes
 first.
 
 ## Back up first

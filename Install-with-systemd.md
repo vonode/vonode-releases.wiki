@@ -100,7 +100,7 @@ Open TCP 2222 and show the pairing QR code with the address the phone will use:
 
 ```sh
 sudo ufw allow 2222/tcp
-sudo /opt/vonode/vonode pair -c /opt/vonode/config/config.yaml -host node.example.com
+sudo /opt/vonode/vonode pair -c /opt/vonode/config/config.yaml -host node.example.com -port 2222
 ```
 
 Then scan it in the app. Details in [Pairing the app](Pairing-the-app).
@@ -112,7 +112,7 @@ Then scan it in the app. Details in [Pairing the app](Pairing-the-app).
 | Status | `systemctl status vonode vonode-gateway` |
 | Logs | `journalctl -u vonode -f` |
 | Restart | `sudo systemctl restart vonode` (up to two minutes: the node de-registers Wi-Fi calling and closes its tunnels first) |
-| New pairing code | `sudo /opt/vonode/vonode pair -c /opt/vonode/config/config.yaml -host <address>` |
+| New pairing code | `sudo /opt/vonode/vonode pair -c /opt/vonode/config/config.yaml -host <address> -port 2222` |
 | Lost administrator password | `sudo systemctl stop vonode`, `sudo /opt/vonode/vonode reset-password -c /opt/vonode/config/config.yaml`, `sudo systemctl start vonode` (all phones pair again) |
 
 ## Uninstall

@@ -21,7 +21,7 @@ Use the address the phone will use to reach the node.
 systemd package:
 
 ```sh
-sudo /opt/vonode/vonode pair -c /opt/vonode/config/config.yaml -host node.example.com
+sudo /opt/vonode/vonode pair -c /opt/vonode/config/config.yaml -host node.example.com -port 2222
 ```
 
 Docker (in the package's `docker/` folder):
@@ -30,7 +30,7 @@ Docker (in the package's `docker/` folder):
 sudo docker compose exec vonode /app/vonode pair -c /app/config/config.yaml -host node.example.com -port 2222
 ```
 
-Add `-port <port>` if the router forwards a different external port. The terminal shows the code
+Change `-port` if the router forwards a different external port. The terminal shows the code
 as a block graphic. **It is valid for five minutes and works once**; run the command again for a
 new one.
 
@@ -48,15 +48,15 @@ If the app shows a connection error, check the port forward, firewall or VPN fir
 ## Free plan or subscription
 
 **Free plan.** Without a subscription the node runs the free plan. Open the **Numbers** tab and
-choose the one number whose SMS you want to see. The choice is permanent for this node; a backup
+choose the one number whose SMS you want to see. The choice cannot be changed later; a backup
 restore keeps it. The **Messages** tab then shows the SMS that number receives; you can read and
 delete them.
 
 **Subscription.** Every other feature (calls, Wi-Fi calling, sending SMS, notifications, eSIM
 profiles, proxies, automations, more numbers) needs a subscription, bought in the app. Open
-**More**, then **See Plans**. Apple bills you; the app hands the signed transaction to your node,
+**More › Subscription**. Apple bills you; the app hands the signed transaction to your node,
 which unlocks within a few seconds and restarts into full mode. Then add your modules with
-**Add Modem** and switch Wi-Fi calling on per SIM. One subscription unlocks one node.
+**Add Modem** and switch Wi-Fi calling on per SIM. One subscription unlocks one node. You can move it to another node in the app up to 3 times in 30 days; reinstalling the node software on new hardware or restoring a backup there also counts as one of those moves.
 
 If a subscription ends without renewal, the node keeps working for 72 hours so the app can deliver
 the renewal. After that, or immediately after a refund, it returns to the free plan.

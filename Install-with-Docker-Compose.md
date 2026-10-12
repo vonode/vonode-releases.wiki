@@ -11,8 +11,11 @@ The Docker setup runs the same node as two containers from one image, `vonode/vo
   modules.
 - `vonode-gateway`: the unprivileged, read-only SSH service the app connects to on TCP 2222.
 
-The files are in the `docker/` folder of the install package: `setup.sh`, `docker-compose.yml`
-and `README.md`.
+Image tags follow the release (`1.4.0` for `v1.4.0`, plus `latest`); images are for 64-bit x86
+(amd64) hosts. Each release publishes a `docker-compose.yml` that pins its image by digest; that is
+the main route below. The install package's `docker/` folder also has a setup script, described
+under [Alternative: the setup script](#alternative-the-setup-script). Use one install method per
+host: do not run the Docker setup next to the systemd package.
 
 ## 1. Prepare the host
 
@@ -20,14 +23,17 @@ Same host, module and SIM requirements as the [systemd install](Install-with-sys
 
 ```sh
 sudo systemctl disable --now ModemManager
+lsusb | grep -i -E 'quectel|2c7c|qualcomm|05c6'
+ls /dev/ttyUSB* /dev/cdc-wdm*
 curl -fsSL https://get.docker.com | sh
 sudo systemctl enable --now docker
 docker compose version        # must print a Compose v2 version
 ```
 
-Docker Desktop on macOS or Windows is not supported.
+Docker Desktop on macOS or Windows is not supported. If `lsusb` lists the module but
+`/dev/ttyUSB*` is missing, run `sudo modprobe -a option qmi_wwan` and plug the module in again.
 
-## 2. Download and verify the package
+## 2. Download the Compose file
 
 > [!NOTE]
 > **The first public release, v1.4.0, has not been published yet.** It will come together with the
@@ -35,16 +41,75 @@ Docker Desktop on macOS or Windows is not supported.
 > [Releases](https://github.com/vonode/vonode-releases/releases) page; until then the download commands below will not work.
 
 ```sh
+mkdir -p ~/vonode && cd ~/vonode
 VERSION=vX.Y.Z        # replace with the release tag
 BASE=https://github.com/vonode/vonode-releases/releases/download/$VERSION
-curl -fLO $BASE/vonode_${VERSION}_linux_amd64_commercial.tar.gz
-curl -fLO $BASE/vonode_${VERSION}_linux_amd64_commercial.tar.gz.sha256
-sha256sum -c vonode_${VERSION}_linux_amd64_commercial.tar.gz.sha256
-tar -xzf vonode_${VERSION}_linux_amd64_commercial.tar.gz
+curl -fLO $BASE/docker-compose.yml
+curl -fLO $BASE/docker-compose.yml.sha256
+sha256sum -c docker-compose.yml.sha256
+```
+
+Optional settings go into a `.env` file in the same folder, for example `TZ=Europe/London` for the
+node's time zone (the default is UTC) or `VONODE_SSH_PORT=2022` to publish the SSH service on
+another host port.
+
+## 3. Start the node
+
+```sh
+sudo docker compose up -d
+sudo docker compose ps
+```
+
+Docker pulls the pinned image and starts both containers; after about half a minute both show
+`healthy`. The node keeps its configuration, database and logs in `config/`, `data/` and `logs/`
+next to `docker-compose.yml`. On first start it creates a random administrator password; the plain
+text is in `config/initial-admin-password`, readable by root only.
+
+## 4. Open the port and pair
+
+```sh
+sudo ufw allow 2222/tcp
+sudo docker compose exec vonode /app/vonode pair -c /app/config/config.yaml -host node.example.com -port 2222
+```
+
+The code is valid for five minutes and works once. See [Pairing the app](Pairing-the-app).
+
+## Everyday operation
+
+Run these in the folder that holds `docker-compose.yml`.
+
+| Task | Command |
+|---|---|
+| Status (both healthy) | `sudo docker compose ps` |
+| Logs | `sudo docker compose logs -f vonode` |
+| New pairing code | `sudo docker compose exec vonode /app/vonode pair -c /app/config/config.yaml -host <address> -port 2222` |
+| Restart (up to two minutes) | `sudo docker compose restart vonode` |
+| Stop, keep data | `sudo docker compose down` |
+| Start again | `sudo docker compose up -d` |
+| Lost administrator password | `sudo docker compose stop vonode`, `sudo docker compose run --rm --no-deps vonode reset-password -c /app/config/config.yaml`, `sudo docker compose start vonode` |
+
+> [!WARNING]
+> Never run `docker compose down -v`. The `vonode_gateway-private` volume holds the SSH host key
+> that paired phones pin.
+
+## Upgrade
+
+Download the new release's `docker-compose.yml` and `docker-compose.yml.sha256` into the same
+folder and check them, then run `sudo docker compose pull` and `sudo docker compose up -d`. See
+[Upgrading](Upgrading).
+
+## Alternative: the setup script
+
+The install package contains a `docker/` folder with `setup.sh`, `docker-compose.yml` and
+`README.md`. The script checks the host, lists the modules it finds, writes `.env` and a device
+override, starts both containers and shows the pairing QR code. Download, verify and extract the
+package as in [Install with systemd](Install-with-systemd#2-download-and-verify), then:
+
+```sh
 cd vonode_${VERSION}_linux_amd64_commercial/docker
 ```
 
-## 3. Run setup.sh
+### Run setup.sh
 
 ```sh
 sudo ./setup.sh --host node.example.com --image vonode/vonode@sha256:<digest>
@@ -72,7 +137,7 @@ The script:
 Open TCP 2222 on the host firewall (`sudo ufw allow 2222/tcp`). Re-running `sudo ./setup.sh` keeps
 your configuration and data.
 
-### Files
+#### Files
 
 | File | Purpose |
 |---|---|
@@ -82,7 +147,7 @@ your configuration and data.
 | `docker-compose.override.yml` (generated) | The device mapping; rewritten on every run |
 | `config/`, `data/`, `logs/` | Configuration, SQLite database and logs. Back them up together |
 
-### Options
+#### Options
 
 ```text
 --image <ref>      --allow-tag      --host <address>   --port <n>   --public-port <n>
@@ -93,7 +158,7 @@ your configuration and data.
 `./setup.sh --help` explains each one. Exit codes: 0 ok, 1 runtime failure, 2 bad usage, 3 host
 requirement not met.
 
-## Device mapping
+### Device mapping
 
 | Mode | What the core sees | When to re-run `setup.sh` |
 |---|---|---|
@@ -103,33 +168,11 @@ requirement not met.
 
 The chosen mode is remembered in `.env` (`VONODE_DEVICE_MODE`).
 
-## Pairing
-
-`setup.sh` shows the QR code at the end. For a new code later, in the `docker/` folder:
-
-```sh
-sudo docker compose exec vonode /app/vonode pair -c /app/config/config.yaml -host node.example.com -port 2222
-```
-
-See [Pairing the app](Pairing-the-app).
-
-## Everyday operation
+### Everyday operation with the setup script
 
 | Task | Command |
 |---|---|
-| Status (both healthy) | `sudo docker compose ps` |
-| Logs | `sudo docker compose logs -f vonode` |
-| Added or moved a module | `sudo ./setup.sh` |
-| Restart (up to two minutes) | `sudo docker compose restart vonode` |
+| Added or moved a module (`--devices` mode) | `sudo ./setup.sh` |
 | Stop, keep data | `sudo ./setup.sh --uninstall` |
 | Remove everything | `sudo ./setup.sh --uninstall --purge` |
-| Lost administrator password | `sudo docker compose stop vonode`, `sudo docker compose run --rm --no-deps vonode reset-password -c /app/config/config.yaml`, `sudo docker compose start vonode` |
-
-> [!WARNING]
-> Never run `docker compose down -v`. The `vonode_gateway-private` volume holds the SSH host key
-> that paired phones pin.
-
-## Upgrade
-
-Put the new verified `vonode/vonode@sha256:<digest>` in `.env` (`VONODE_IMAGE=...`) or pass it with
-`--image`, then run `sudo ./setup.sh`. See [Upgrading](Upgrading).
+| Upgrade | `sudo ./setup.sh --image vonode/vonode@sha256:<digest>` with the new verified digest |

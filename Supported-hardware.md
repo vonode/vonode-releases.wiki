@@ -57,3 +57,7 @@ Attach both antennas (main and diversity), and use a powered USB hub for more th
 - ARM hosts, for now (planned for a later release).
 
 Is your module not listed? Email [support@vonode.cc](mailto:support@vonode.cc).
+
+DJI is a trademark of SZ DJI Technology Co., Ltd.; Quectel is a trademark of Quectel Wireless
+Solutions Co., Ltd.; Apple, iPhone, iPad and App Store are trademarks of Apple Inc.; Docker is a
+trademark of Docker, Inc. Vonode is not affiliated with or endorsed by them.

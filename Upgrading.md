@@ -11,13 +11,15 @@ first.
 
 ## Back up first
 
-In the app, open **More > Backups**, create a backup and download it. A backup carries messages,
+In the app, open **More › Backup & restore**, create a backup and download it. A backup carries messages,
 call history and the node's subscription binding; keep it private.
 
 ## In the app
 
-Nodes offer signed updates in the app under **More > Software update**. The node downloads the
-new program from this repository's releases and checks its Ed25519 signature before it installs it.
+Nodes installed with the systemd package offer signed updates in the app under **More › Software
+update**. The node downloads the new program from this repository's releases and checks its Ed25519
+signature before it installs it. Docker nodes are updated by changing the image (see below); the app
+does not update the program inside a container.
 
 ## systemd package
 
@@ -43,13 +45,22 @@ takes up to two minutes because the node de-registers Wi-Fi calling first.
 > The commercial Docker image is not published yet; see
 > [Install with Docker Compose](Install-with-Docker-Compose).
 
-In the package's `docker/` folder, put the new verified digest in `.env`
-(`VONODE_IMAGE=vonode/vonode@sha256:<digest>`) or pass it with `--image`, then:
+In the folder that holds `docker-compose.yml`, download the new release's Compose file, check it
+and start the new image:
 
 ```sh
-sudo ./setup.sh
+VERSION=vX.Y.Z        # replace with the new release tag
+BASE=https://github.com/vonode/vonode-releases/releases/download/$VERSION
+curl -fLO $BASE/docker-compose.yml
+curl -fLO $BASE/docker-compose.yml.sha256
+sha256sum -c docker-compose.yml.sha256
+sudo docker compose pull
+sudo docker compose up -d
 sudo docker compose ps
 ```
+
+If you installed with the setup script, run `sudo ./setup.sh --image vonode/vonode@sha256:<digest>`
+with the new verified digest from the release notes in the package's `docker/` folder instead.
 
 Both containers always run the same image. Never run `docker compose down -v`.
 
@@ -60,5 +71,6 @@ Both containers always run the same image. Never run `docker compose down -v`.
 3. In the app, import the backup, restore it and restart the node.
 
 The backup carries the node's subscription binding, so the new node unlocks without a new purchase,
-and it keeps the number already chosen for the free plan. Do not keep running the old node with
+and it keeps the number already chosen for the free plan. Restoring a backup on new hardware counts
+as one of the 3 moves allowed in 30 days. Do not keep running the old node with
 the same data.

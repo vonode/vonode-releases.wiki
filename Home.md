@@ -8,8 +8,8 @@
 > [Releases](https://github.com/vonode/vonode-releases/releases) page; until then the download commands in this wiki will not work.
 
 Vonode turns a Linux computer with cellular modules into a private node. The Vonode app for
-iPhone and iPad reads and sends SMS, makes and answers calls, switches eSIM profiles and turns on
-Wi-Fi calling, all through hardware you run yourself.
+iPhone and iPad reads and sends SMS, makes and answers calls over Wi-Fi calling, switches eSIM
+profiles and turns on Wi-Fi calling per SIM, all through hardware you run yourself.
 
 This wiki covers installing and running the **node software**. Release files are on the
 [Releases](https://github.com/vonode/vonode-releases/releases) page; the illustrated
@@ -20,7 +20,7 @@ guide is at [vonode.cc/install](https://vonode.cc/install/).
 | Page | What it covers |
 |---|---|
 | [Install with systemd](Install-with-systemd) | The recommended install for this release: download, verify, `install.sh`, first start |
-| [Install with Docker Compose](Install-with-Docker-Compose) | The Docker setup (coming soon: the commercial image is not published yet) |
+| [Install with Docker Compose](Install-with-Docker-Compose) | The Compose file from each release, or the setup script (coming soon: the image is not published yet) |
 | [Pairing the app](Pairing-the-app) | Pairing QR code, ports and VPN, free plan or subscription, more phones |
 | [Upgrading](Upgrading) | In-app updates, package upgrades, Docker upgrades, backups and moving to new hardware |
 | [Troubleshooting](Troubleshooting) | Modules not detected, connection problems, Wi-Fi calling, Docker health |

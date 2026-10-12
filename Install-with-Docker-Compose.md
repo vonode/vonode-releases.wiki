@@ -1,9 +1,7 @@
 # Install with Docker Compose
 
-> [!IMPORTANT]
-> **Coming soon.** The image `vonode/vonode` will be published on Docker Hub with the first public
-> release, v1.4.0; Docker Compose is then a supported install method next to the
-> [systemd package](Install-with-systemd). This page shows how the Docker setup works.
+The image `vonode/vonode` is published on Docker Hub from v1.4.0. Docker Compose is a supported
+install method next to the [systemd package](Install-with-systemd).
 
 The Docker setup runs the same node as two containers from one image, `vonode/vonode`:
 
@@ -34,11 +32,6 @@ Docker Desktop on macOS or Windows is not supported. If `lsusb` lists the module
 `/dev/ttyUSB*` is missing, run `sudo modprobe -a option qmi_wwan` and plug the module in again.
 
 ## 2. Download the Compose file
-
-> [!NOTE]
-> **The first public release, v1.4.0, has not been published yet.** It will come together with the
-> Vonode app 1.4.0 on the App Store and appear on the
-> [Releases](https://github.com/vonode/vonode-releases/releases) page; until then the download commands below will not work.
 
 ```sh
 mkdir -p ~/vonode && cd ~/vonode

@@ -5,7 +5,7 @@ for: you pair by scanning a one-time QR code that the node shows.
 
 ## Before you pair
 
-- Install **Vonode** 1.4.0 or later from the App Store (coming soon; free download; iPhone and
+- Install **Vonode** 1.4.0 or later from the App Store (free download; iPhone and
   iPad, iOS and iPadOS 17 or later).
 - The phone must reach the node on one TCP port, 2222 by default:
   - **At home:** allow the port on the host firewall: `sudo ufw allow 2222/tcp`.
@@ -45,18 +45,19 @@ new one.
 If the app shows a connection error, check the port forward, firewall or VPN first (see
 [Troubleshooting](Troubleshooting)), then create a fresh code.
 
-## Free plan or subscription
+## Free plan, subscription or Lifetime
 
-**Free plan.** Without a subscription the node runs the free plan. Open the **Numbers** tab and
+**Free plan.** Without a subscription or Lifetime the node runs the free plan. Open the **Numbers** tab and
 choose the one number whose SMS you want to see. The choice cannot be changed later; a backup
 restore keeps it. The **Messages** tab then shows the SMS that number receives; you can read and
 delete them.
 
-**Subscription.** Every other feature (calls, Wi-Fi calling, sending SMS, notifications, eSIM
-profiles, proxies, automations, more numbers) needs a subscription, bought in the app. Open
+**Subscription or Lifetime.** Every other feature (calls, Wi-Fi calling, sending SMS, notifications,
+eSIM profiles, proxies, automations, more numbers) needs a Vonode subscription or Vonode Lifetime for
+this node, bought in the app. Open
 **More › Subscription**. Apple bills you; the app hands the signed transaction to your node,
 which unlocks within a few seconds and restarts into full mode. Then add your modules with
-**Add Modem** and switch Wi-Fi calling on per SIM. One subscription unlocks one node. You can move it to another node in the app up to 3 times in 30 days; reinstalling the node software on new hardware or restoring a backup there also counts as one of those moves.
+**Add Modem** and switch Wi-Fi calling on per SIM. Each subscription or Lifetime purchase unlocks one node. You can move it to another node in the app up to 3 times in 30 days; reinstalling the node software on new hardware or restoring a backup there also counts as one of those moves.
 
 If a subscription ends without renewal, the node keeps working for 72 hours so the app can deliver
 the renewal. After that, or immediately after a refund, it returns to the free plan.

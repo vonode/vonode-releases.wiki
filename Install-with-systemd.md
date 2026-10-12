@@ -30,11 +30,6 @@ Cellular module needs its USB identity switched once first; see the
 
 ## 2. Download and verify
 
-> [!NOTE]
-> **The first public release, v1.4.0, has not been published yet.** It will come together with the
-> Vonode app 1.4.0 on the App Store and appear on the
-> [Releases](https://github.com/vonode/vonode-releases/releases) page; until then the download commands below will not work.
-
 Find the release tag on the [Releases](https://github.com/vonode/vonode-releases/releases)
 page and set it below.
 

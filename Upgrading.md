@@ -1,10 +1,5 @@
 # Upgrading
 
-> [!NOTE]
-> **The first public release, v1.4.0, has not been published yet.** It will come together with the
-> Vonode app 1.4.0 on the App Store and appear on the
-> [Releases](https://github.com/vonode/vonode-releases/releases) page; until then the download commands below will not work.
-
 New versions are published on the
 [Releases](https://github.com/vonode/vonode-releases/releases) page. Read the release notes
 first.
@@ -41,9 +36,6 @@ Your configuration, database and SSH host key are kept, so paired phones keep wo
 takes up to two minutes because the node de-registers Wi-Fi calling first.
 
 ## Docker
-
-> The commercial Docker image is not published yet; see
-> [Install with Docker Compose](Install-with-Docker-Compose).
 
 In the folder that holds `docker-compose.yml`, download the new release's Compose file, check it
 and start the new image:

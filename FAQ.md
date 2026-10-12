@@ -1,9 +1,10 @@
 # FAQ
 
-### Can I download the node software now?
+### Where do I download it?
 
-Not yet. The first public release has not been published. Once it is, it will appear on the
-[Releases](https://github.com/vonode/vonode-releases/releases) page.
+The node software is on the [Releases](https://github.com/vonode/vonode-releases/releases) page,
+from v1.4.0. The Vonode app 1.4.0 or later is a free download on the App Store; it is available in
+all countries and regions except mainland China.
 
 ### What is Vonode?
 
@@ -27,16 +28,18 @@ minutes, and the app pins the node's SSH host key. See [Pairing the app](Pairing
 
 ### What does the free plan include?
 
-The app is a free download. Without a subscription, you choose one number on one node and read the
+The app is a free download. Without a subscription or Lifetime, you choose one number on one node and read the
 SMS it receives in the app. The free number cannot be changed after you choose it. Calls, sending
-SMS, notifications and other numbers need a subscription.
+SMS, notifications and other numbers need a Vonode subscription or Vonode Lifetime for the node.
 
-### What does a subscription unlock?
+### What does a subscription or Lifetime unlock?
 
 Every feature on one node: calls including Wi-Fi calling, sending and receiving SMS on every number,
 notifications for SMS and calls, eSIM profiles, automations, proxies and diagnostics. Plans renew
 every 1, 3, 6 or 12 months; current prices are shown in the app and on the App Store. Manage or
-cancel in your Apple Account settings. One subscription unlocks one node. You can move it to another node in the app up to 3 times in 30 days; reinstalling the node software on new hardware or restoring a backup there also counts as one of those moves. Hardware, SIM plans, carrier charges and hosting are not
+cancel in your Apple Account settings. Vonode Lifetime is a one-time purchase for one node that does not renew; "Lifetime" means for as long
+as VONODE LLC offers the Vonode services, and we announce an end at least 90 days ahead (see the
+[Terms](https://vonode.cc/terms/)). Each subscription or Lifetime purchase unlocks one node. You can move it to another node in the app up to 3 times in 30 days; reinstalling the node software on new hardware or restoring a backup there also counts as one of those moves. Hardware, SIM plans, carrier charges and hosting are not
 included.
 
 ### Which computer do I need?
@@ -78,8 +81,8 @@ a VPN such as WireGuard or Tailscale. Behind carrier-grade NAT, use the VPN rout
 
 ### Can I use Docker?
 
-From the first public release, v1.4.0: the image `vonode/vonode` will be published on Docker Hub
-with it, and Docker Compose is a supported install method next to the [systemd package](Install-with-systemd).
+Yes, from v1.4.0: the image `vonode/vonode` is published on Docker Hub, and Docker Compose is a
+supported install method next to the [systemd package](Install-with-systemd).
 
 ### How do I update the node?
 

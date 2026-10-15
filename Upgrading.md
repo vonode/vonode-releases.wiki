@@ -7,7 +7,7 @@ first.
 ## Back up first
 
 In the app, open **More › Backup & restore**, create a backup and download it. A backup carries messages,
-call history and the node's subscription binding; keep it private.
+call history and the node's subscription or Lifetime binding; keep it private.
 
 ## In the app
 
@@ -62,7 +62,7 @@ Both containers always run the same image. Never run `docker compose down -v`.
 2. Install the node on the new machine and pair the app with it.
 3. In the app, import the backup, restore it and restart the node.
 
-The backup carries the node's subscription binding, so the new node unlocks without a new purchase,
+The backup carries the node's subscription or Lifetime binding, so the new node unlocks without a new purchase,
 and it keeps the number already chosen for the free plan. Restoring a backup on new hardware counts
 as one of the 3 moves allowed in 30 days. Do not keep running the old node with
 the same data.
